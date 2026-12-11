@@ -24,7 +24,7 @@ git fetch origin && git fetch upstream
 git submodule update --init
 ```
 
-If an open pull request from a `sync/` branch exists (`gh pr list --state open --search "head:sync/"`), check out that branch and update the same pull request. Otherwise start `sync/<YYYY-MM-DD>` from `origin/main`. Never commit to `main` directly: every push to `main` publishes a build to users.
+If an open pull request from a `sync/` branch exists (`gh pr list --repo neyako/SexAlloy --state open --search "head:sync/"`), check out that branch and update the same pull request. Otherwise start `sync/<YYYY-MM-DD>` from `origin/main`. Never commit to `main` directly: every push to `main` publishes a build to users.
 
 ## 2. Decide whether there is work
 
@@ -85,8 +85,10 @@ Commit each app's fixes separately, for example "Fix Instagram 460 fingerprints"
 
 ```sh
 git push -u origin HEAD
-gh pr create --base main --title "Sync upstream and <apps> fingerprints" --body ...
+gh pr create --repo neyako/SexAlloy --base main --title "Sync upstream and <apps> fingerprints" --body ...
 ```
+
+Always pass `--repo neyako/SexAlloy` to `gh`. With the `upstream` remote present, `gh` can otherwise open the pull request on NexAlloy/NexAlloy.
 
 The pull request body lists the upstream commits merged, the new app versions tested, the fingerprints fixed, and the failures left open with the reason for each. Do not merge it: merging to `main` publishes a build to users, so the owner reviews and merges.
 
