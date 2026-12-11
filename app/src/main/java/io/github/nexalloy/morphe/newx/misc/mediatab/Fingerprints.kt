@@ -296,24 +296,27 @@ internal val PagingStateInterface = findClassDirect {
         .single { it.descriptor.startsWith(PAGING) }
 }
 
+private val SCROLL_TRIGGER_PARAMETERS = listOf(PAGING, "Landroidx/compose/foundation/lazy/", FUNCTION2, COMPOSER, "I")
+
 // The native scroll trigger reads the threshold and decides whether to fetch another page.
 private object BottomPaginationScrollTrigger : Fingerprint(
     isStatic = true,
     returnType = "V",
-    parameters = {
-        listOf(
-            PagingStateInterface().descriptor, "Landroidx/compose/foundation/lazy/", FUNCTION2, COMPOSER, "I",
-        )
-    },
+    // NexAlloy: X 12.51 reorders the parameters, so match them as a set.
+    custom = { paramCount(SCROLL_TRIGGER_PARAMETERS.size) },
     filters = listOf(
         methodCall(
             definingClass = { PagingStateInterface().descriptor },
             parameters = emptyList(),
             returnType = "I",
-            opcode = Opcode.INVOKE_INTERFACE,
         ),
     ),
-)
+) {
+    override fun matchesMethod(method: MethodData): Boolean {
+        val parameters = method.paramTypes.map { it.descriptor }
+        return SCROLL_TRIGGER_PARAMETERS.all { type -> parameters.count { it.startsWith(type) } == 1 }
+    }
+}
 
 internal val GalleryPagingTerminated = findMethodDirect {
     PagingStateInterface().methods.single {
