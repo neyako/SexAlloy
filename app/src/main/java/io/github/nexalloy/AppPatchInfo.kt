@@ -27,11 +27,11 @@ import io.github.nexalloy.v4n1x.morphe.soundcloud.shared.Constants.PACKAGE_NAME 
 
 internal const val YOUTUBE_PACKAGE_NAME = "com.google.android.youtube"
 
-// Latest experimental Morphe targets and the latest supported Piko NewX target.
+// Latest experimental Morphe targets and the newest X version this fork passes on.
 private const val YOUTUBE_SUPPORTED_VERSION = "21.49.127-SECONDARY"
 private const val YOUTUBE_MUSIC_SUPPORTED_VERSION = "9.49.53"
 private const val REDDIT_SUPPORTED_VERSION = "2026.50.0"
-private const val X_SUPPORTED_VERSION = "12.50.0-prod.01"
+private const val X_SUPPORTED_VERSION = "12.51.0-prod.01"
 
 enum class DexSource { APK_PATH, APK_WITH_SPLITS, CLASS_LOADER }
 
