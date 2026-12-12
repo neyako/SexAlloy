@@ -17,7 +17,7 @@ val secCaptchaCloseCallbacksFingerprint = findMethodListDirect {
     val onFail = findMethod {
         matcher {
             declaredClass = "com.ss.android.ugc.aweme.sec.captcha.SecCaptcha"
-            name = "onFail"
+            usingEqStrings("popCaptcha-onFail, code=")
         }
     }.single()
     val invokes = onFail.invokes.distinctBy { it.descriptor }

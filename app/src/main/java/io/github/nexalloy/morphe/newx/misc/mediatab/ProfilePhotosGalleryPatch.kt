@@ -44,9 +44,10 @@ internal val ProfilePhotosGrid = patch(
 
     // NexAlloy: Call the same AndroidView composable as the upstream bytecode patch.
     // Adapt Function1 instances in both directions because X has its own Kotlin class loader.
-    val renderer = ProfileTimelineRenderer.method
-    val modifierIndex = renderer.parameterTypes.indexOf(androidView.parameterTypes[1])
-    val composerIndex = renderer.parameterTypes.indexOf(androidView.parameterTypes[3])
+    val renderer = NewXTimelineBodyFingerprint.method
+    val parameters = renderer.parameterTypes
+    val modifierIndex = parameters.indexOf(androidView.parameterTypes[1])
+    val composerIndex = parameters.indexOf(androidView.parameterTypes[3])
     check(modifierIndex >= 0 && composerIndex >= 0)
     renderer.hookMethod {
         before { param ->

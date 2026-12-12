@@ -58,7 +58,6 @@ private const val OBJECT = "Ljava/lang/Object;"
 
 private object ChangeTab : Fingerprint(
     definingClass = LANDING,
-    parameters = listOf("Lcom/x/main/api/landing/"),
     returnType = "V",
     filters = listOf(
         fieldAccess(definingClass = "this", type = FUNCTION1, opcode = Opcode.IGET_OBJECT),
