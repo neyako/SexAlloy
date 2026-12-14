@@ -172,7 +172,12 @@ val postOptionClickMethods = findMethodListDirect {
             returnType = "void"
             paramTypes(MEDIA_OPTION_CLASS)
         }
-    }
+    } + findMethod {
+        matcher {
+            returnType = "void"
+            usingEqStrings("clips_action_sheet")
+        }
+    }.filter { it.paramTypeNames.firstOrNull() == MEDIA_OPTION_CLASS }
 }
 
 val postMenuAllowlistMethods = findMethodListDirect {
