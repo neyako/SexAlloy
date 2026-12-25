@@ -9,6 +9,7 @@ package io.github.nexalloy.morphe.newx.premium
 import io.github.nexalloy.morphe.Fingerprint
 import io.github.nexalloy.morphe.isObjectDescriptor
 import io.github.nexalloy.morphe.parameters
+import io.github.nexalloy.morphe.string
 import org.luckypray.dexkit.result.MethodData
 
 private const val HOME = "Lcom/x/home/"
@@ -24,11 +25,11 @@ internal fun homeNavStateParameterIndex(parameters: List<String>): Int? {
     return states.firstOrNull()
 }
 
-// SexAlloy: X 12.54 moved the home navigation bar composable out of com.x.home.tabbed, so anchor on its own title tag.
-// Other home composables also take the home navigation state, but use callbacks that accept arguments.
+// R8 split the header and scaffold across the promoted and subscriptions packages in 12.54.2.
+// The title identifies the header. Its nullable home-nav state controls the upsell chip.
 internal object HomeNavUpsell : Fingerprint(
     returnType = "V",
-    strings = listOf("home_navigation_bar_title"),
+    filters = listOf(string("home_navigation_bar_title")),
 ) {
     override fun matchesMethod(method: MethodData): Boolean {
         val parameters = method.parameters
