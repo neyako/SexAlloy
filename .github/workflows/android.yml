@@ -33,8 +33,24 @@ jobs:
     steps:
     - uses: actions/checkout@v6
       with:
-        submodules: true
         fetch-depth: 0
+
+    # Before "Plan version", which edits app/build.gradle.kts and would change the cache key.
+    - name: set up JDK
+      uses: actions/setup-java@v5
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: gradle
+        # Only this project's build files. The default also hashes the submodules' build files,
+        # which change with almost every sync and threw the cache away.
+        cache-dependency-path: |
+          *.gradle.kts
+          app/build.gradle.kts
+          piko-extension/build.gradle.kts
+          stub/build.gradle.kts
+          gradle/libs.versions.toml
+          gradle/wrapper/gradle-wrapper.properties
 
     - name: Plan version
       id: plan
@@ -66,15 +82,13 @@ jobs:
         echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
         echo "Version $VERSION, last release ${LAST:-none}, ${SINCE:-0} changes since, release: $RELEASE"
 
-    - name: set up JDK
-      uses: actions/setup-java@v5
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-        cache: gradle
-
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
+
+    # Not through checkout: fetch-depth 0 applies to submodules too, and the build never reads
+    # their history (almost 600 MB in morphe-patches).
+    - name: Check out submodules
+      run: git submodule update --init --depth 1 --jobs 4
 
     - name: Write key
       env:
@@ -96,17 +110,8 @@ jobs:
           echo "KEYSTORE_FILE=../key.jks"
         } > signing.properties
 
-    - name: Build Debug
-      run: ./gradlew assembleDebug
-
     - name: Build Release
       run: ./gradlew assembleRelease
-
-    - name: Upload a Debug Artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: nexalloy-ci-debug-apk
-        path: app/build/outputs/apk/debug
 
     - name: Upload a Release Artifact
       uses: actions/upload-artifact@v7
