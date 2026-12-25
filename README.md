@@ -50,6 +50,7 @@ Features marked *(off by default)* can be enabled in the NexAlloy app. Tap an ap
 - Disable popups asking to sign in to or connect to a TV
 - Fix missing avatars and channel images blocked in some regions
 - Change start page and top-left header logo
+- Choose whether the back button exits the app or scrolls the feed to the top
 - Search inside the current channel
 - Whitelist specific channels for ads or playback speed
 
@@ -63,6 +64,7 @@ Features marked *(off by default)* can be enabled in the NexAlloy app. Tap an ap
 - Hide the navigation bar, labels, or buttons (including the Upgrade button)
 - Play audio without video
 - Download songs in-app or with an external downloader app, with download status
+- Force 1080p for in-app video downloads *(off by default)*
 - Smart downloads: automatically download songs you play often and remove them when you stop playing them (turn on in YouTube Music settings)
 - Remove tracking from shared links
 
