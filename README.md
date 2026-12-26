@@ -62,6 +62,8 @@ Features marked *(off by default)* can be enabled in the NexAlloy app. Tap an ap
 - Remove music video ads, fullscreen ads, and Premium promotions (including the "Get Music Premium" label)
 - Background playback, including for kids videos
 - Hide the navigation bar, labels, or buttons (including the Upgrade button)
+- Subscriptions button in the navigation bar, with new videos, albums, and singles from artists you follow
+- Make the back button open Home before closing the app (turn on in YouTube Music settings)
 - Play audio without video
 - Download songs in-app or with an external downloader app, with download status
 - Force 1080p for in-app video downloads (turn on in YouTube Music settings)
