@@ -37,11 +37,12 @@ Features marked *(off by default)* can be enabled in the NexAlloy app. Tap an ap
 - Hide and customize navigation bar buttons and toolbar
 - Remember default video quality, show quality button, and use the advanced quality menu
 - Video player button to copy video links
-- Copy video titles and comments by long-pressing
+- Copy video titles, comments, and community posts by long-pressing
 - Download videos in-app or open an external downloader app
 - Download images and GIFs from community posts
 - Translate community posts
 - Custom playback speeds, remember default speed, and speed button in player
+- Hold the side of a Short to play it faster, and slide down to keep that speed (turn on in YouTube settings)
 - Hide layout components, Shorts components, feed menu items, and video action buttons
 - Stop Shorts from resuming on app startup
 - Always use the original audio track
