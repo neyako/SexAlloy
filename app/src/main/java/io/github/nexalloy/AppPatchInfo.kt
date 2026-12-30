@@ -41,7 +41,7 @@ private val musicVersions = RecommendedVersions(stable = "9.40.51", experimental
 private val redditVersions = RecommendedVersions(stable = "2026.40.0", experimental = "2026.52.0")
 
 // Newest X version this fork passes on.
-private val xVersions = RecommendedVersions(stable = "12.54.3-prod.01")
+private val xVersions = RecommendedVersions(stable = "12.54.4-prod.01")
 
 enum class DexSource { APK_PATH, APK_WITH_SPLITS, CLASS_LOADER }
 
