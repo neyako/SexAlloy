@@ -266,7 +266,9 @@ internal object ImageSourceIconFingerprint : Fingerprint(
             returnType = "Landroid/graphics/drawable/Drawable;",
             parameters = listOf("Landroid/content/Context;", "L"),
             location = MatchAfterWithin(10)
-        )
+        ),
+        // Gets the resource id of an image source that has the name of a resource, or 0.
+        methodCall(returnType = "I", parameters = listOf("Landroid/content/Context;", "L"))
     )
 )
 
@@ -557,6 +559,11 @@ internal val textLayout = findFieldDirect {
 @get:RequireAppVersion(minVersion = "21.42.000")
 internal val imageSourceIconGetter = findMethodDirect {
     ImageSourceIconFingerprint.instructionMatches.first().instruction.methodRef!!
+}
+
+@get:RequireAppVersion(minVersion = "21.42.000")
+internal val imageSourceResourceGetter = findMethodDirect {
+    ImageSourceIconFingerprint.instructionMatches.last().instruction.methodRef!!
 }
 
 internal val paintUnitOwnerLayouts = findMethodListDirect {
@@ -1020,3 +1027,29 @@ internal object AnimationPaintUnitLoadFingerprint : Fingerprint(
     interfaces = listOf("Landroid/graphics/drawable/Drawable\$Callback;"),
     strings = listOf("No AnimatedVectorTypeSource provided for AnimatedVectorType.")
 )
+
+/**
+ * Calls the item touch listeners of a list in a loop. Matches two methods: the one that finds
+ * the listener that intercepts a touch, and the one that cancels the touch of the other listeners.
+ */
+private object RecyclerViewItemTouchListenersFingerprint : Fingerprint(
+    definingClass = "Landroid/support/v7/widget/RecyclerView;",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = listOf(
+        methodCall(smali = "Ljava/util/ArrayList;->size()I"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_GE, location = MatchAfterWithin(4)),
+        methodCall(
+            smali = "Ljava/util/ArrayList;->get(I)Ljava/lang/Object;",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+@get:RequireAppVersion(minVersion = "21.50.000")
+internal val recyclerViewItemTouchListeners = findMethodListDirect {
+    RecyclerViewItemTouchListenersFingerprint.matchAll().map { it.method }.also { methods ->
+        check(methods.size == 2 && methods.count { it.name == "onInterceptTouchEvent" } == 1)
+    }
+}
