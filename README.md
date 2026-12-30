@@ -43,9 +43,11 @@ Features marked *(off by default)* can be enabled in the NexAlloy app. Tap an ap
 - Translate community posts
 - Custom playback speeds, remember default speed, and speed button in player
 - Hold the side of a Short to play it faster, and slide down to keep that speed (turn on in YouTube settings)
+- Open a video's channel from its menu in the feed (turn on in YouTube settings)
 - Hide layout components, Shorts components, feed menu items, and video action buttons
 - Stop Shorts from resuming on app startup
 - Always use the original audio track
+- Play at the same time as other apps' sound without pausing (turn on in YouTube settings)
 - Disable or force HDR, and disable VP9 or AV1 video formats
 - Stop captions from turning on automatically
 - Disable popups asking to sign in to or connect to a TV
@@ -66,6 +68,7 @@ Features marked *(off by default)* can be enabled in the NexAlloy app. Tap an ap
 - Subscriptions button in the navigation bar, with new videos, albums, and singles from artists you follow
 - Make the back button open Home before closing the app (turn on in YouTube Music settings)
 - Play audio without video
+- Play at the same time as other apps' sound without pausing (turn on in YouTube Music settings)
 - Download songs in-app or with an external downloader app, with download status
 - Force 1080p for in-app video downloads (turn on in YouTube Music settings)
 - Smart downloads: automatically download songs you play often and remove them when you stop playing them (turn on in YouTube Music settings)
