@@ -50,6 +50,7 @@ Features marked *(off by default)* can be enabled in the NexAlloy app. Tap an ap
 - Play at the same time as other apps' sound without pausing (turn on in YouTube settings)
 - Disable or force HDR, and disable VP9 or AV1 video formats
 - Stop captions from turning on automatically
+- Choose preferred caption languages and put your favorite languages first in the auto-translate menu (turn on in YouTube settings)
 - Disable popups asking to sign in to or connect to a TV
 - Fix missing avatars and channel images blocked in some regions
 - Change start page and top-left header logo
