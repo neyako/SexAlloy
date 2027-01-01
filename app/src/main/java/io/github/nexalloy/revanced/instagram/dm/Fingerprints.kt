@@ -335,16 +335,21 @@ internal val messageTableGetterMethod = findMethodDirect {
 private const val OP_IGET_WIDE = 0x53
 private const val OP_SGET_WIDE = 0x61
 
+// Up to 460 an instance method takes the people and picks Active now itself. 461 inlines that part into the
+// callers and leaves a static method that takes the last active time and only formats the rest.
 internal val presenceTextMethod = findMethodDirect {
     findMethod {
         matcher {
-            paramTypes("android.content.res.Resources", "java.util.List")
             returnType = STRING
             usingNumbers(480, 10080)
         }
-    }.single { !it.isStaticMethod() }
+    }.single {
+        it.paramTypeNames == if (it.isStaticMethod()) listOf("android.content.res.Resources", it.declaredClassName, "long")
+        else listOf("android.content.res.Resources", "java.util.List")
+    }
 }
 
+@get:RequireAppVersion(maxVersion = "460.99.99.99.99")
 internal val presenceLastActiveField = findFieldDirect {
     presenceTextMethod().instructions.first { it.opcode == OP_IGET_WIDE }.fieldRef!!
 }
@@ -365,7 +370,7 @@ internal val presenceActiveWindowField = findFieldDirect {
     presenceTextMethod().instructions.first { it.opcode == OP_SGET_WIDE }.fieldRef!!
 }
 
-@get:RequireAppVersion(minVersion = "456.0.0.0.0")
+@get:RequireAppVersion(minVersion = "456.0.0.0.0", maxVersion = "460.99.99.99.99")
 internal val presenceActiveFlagField = findFieldDirect {
     val item = presenceLastActiveField().declaredClassName
     val code = presenceTextMethod().instructions
