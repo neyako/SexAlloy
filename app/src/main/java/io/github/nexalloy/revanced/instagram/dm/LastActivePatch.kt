@@ -17,6 +17,21 @@ val ShowLastActive = patch(
         "Active now stays.",
 ) {
     val text = ::presenceTextMethod.method
+    if (text.parameterTypes.last() == Long::class.javaPrimitiveType) {
+        // From 461 the callers handle the active flag, so only the time window is left to check.
+        text.hookMethod {
+            after { param ->
+                if (param.result !is String) return@after
+                runCatching {
+                    val last = param.args[2] as Long
+                    if (System.currentTimeMillis() - last <= INLINED_ACTIVE_WINDOW_MS) return@runCatching
+                    param.result = exact(param.args[0] as Resources, last) ?: return@runCatching
+                }
+            }
+        }
+        return@patch
+    }
+
     val lastActive = ::presenceLastActiveField.field.apply { isAccessible = true }
     // Either the helper and window constant (up to 455) or the flag 456 inlines in their place.
     val activeCheck = runCatching { ::presenceActiveCheckMethod.method.apply { isAccessible = true } }.getOrNull()
